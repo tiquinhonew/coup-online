@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: coup-online-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: coup_online
+      MYSQL_USER: coup_user
+      MYSQL_PASSWORD: coup_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - coup_mysql_data:/var/lib/mysql
+
+volumes:
+  coup_mysql_data:

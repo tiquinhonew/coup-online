@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoomStatus {
+  WAITING
+  IN_GAME
+  FINISHED
+}
+
+model User {
+  id              String        @id @default(cuid())
+  username        String        @unique @db.VarChar(40)
+  passwordHash    String?       @map("password_hash") @db.VarChar(255)
+  isGuest         Boolean       @default(true) @map("is_guest")
+  gamesPlayed     Int           @default(0) @map("games_played")
+  gamesWon        Int           @default(0) @map("games_won")
+  challengesWon   Int           @default(0) @map("challenges_won")
+  bluffsSucceeded Int           @default(0) @map("bluffs_succeeded")
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  hostedRooms     Room[]        @relation("HostedRooms")
+  matchPlayers    MatchPlayer[]
+
+  @@map("users")
+}
+
+model Room {
+  id                 String     @id @default(cuid())
+  code               String     @unique @db.VarChar(12)
+  name               String     @db.VarChar(80)
+  hostUserId         String     @map("host_user_id") @db.VarChar(40)
+  status             RoomStatus @default(WAITING)
+  isPrivate          Boolean    @default(false) @map("is_private")
+  allowSpectators    Boolean    @default(false) @map("allow_spectators")
+  maxPlayers         Int        @default(6) @map("max_players")
+  reactionTimeoutSec Int        @default(15) @map("reaction_timeout_sec")
+  version            Int        @default(1)
+  lobbyJson          Json       @map("lobby_json")
+  stateJson          Json?      @map("state_json")
+  phaseExpiresAt     DateTime?  @map("phase_expires_at")
+  matchRecorded      Boolean    @default(false) @map("match_recorded")
+  createdAt          DateTime   @default(now()) @map("created_at")
+  updatedAt          DateTime   @updatedAt @map("updated_at")
+
+  host               User       @relation("HostedRooms", fields: [hostUserId], references: [id], onDelete: Cascade)
+  matches            Match[]
+
+  @@index([status, isPrivate])
+  @@map("rooms")
+}
+
+model Match {
+  id           String        @id @default(cuid())
+  roomId       String        @map("room_id") @db.VarChar(40)
+  winnerUserId String?       @map("winner_user_id") @db.VarChar(40)
+  winnerName   String        @map("winner_name") @db.VarChar(60)
+  totalTurns   Int           @map("total_turns")
+  startedAt    DateTime      @map("started_at")
+  endedAt      DateTime      @default(now()) @map("ended_at")
+
+  room         Room          @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  players      MatchPlayer[]
+
+  @@index([endedAt])
+  @@map("matches")
+}
+
+model MatchPlayer {
+  id              String   @id @default(cuid())
+  matchId         String   @map("match_id") @db.VarChar(40)
+  userId          String?  @map("user_id") @db.VarChar(40)
+  seatName        String   @map("seat_name") @db.VarChar(60)
+  seatIndex       Int      @map("seat_index")
+  isBot           Boolean  @default(false) @map("is_bot")
+  finalRank       Int      @map("final_rank")
+  challengesWon   Int      @default(0) @map("challenges_won")
+  bluffsSucceeded Int      @default(0) @map("bluffs_succeeded")
+
+  match           Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user            User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([matchId])
+  @@index([userId])
+  @@map("match_players")
+}
