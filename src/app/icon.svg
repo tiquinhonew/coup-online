@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#0D0C0A"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" stroke="#C8A055" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="7.5" y="7.5" width="49" height="49" rx="6.5" stroke="#E2BE76" stroke-width="0.75" stroke-opacity="0.35"/>
+  <!-- Coroa / Brasao Imperial da Corte -->
+  <path
+    d="M15 41L18.5 23L26.5 31L32 19L37.5 31L45.5 23L49 41H15Z"
+    fill="url(#gold)"
+    stroke="#F4E2B8"
+    stroke-width="1.2"
+    stroke-linejoin="round"
+  />
+  <rect x="16" y="44" width="32" height="4" rx="1.5" fill="url(#gold)"/>
+  <circle cx="32" cy="15.5" r="2.2" fill="#E2BE76"/>
+  <circle cx="17.5" cy="20" r="1.8" fill="#C8A055"/>
+  <circle cx="46.5" cy="20" r="1.8" fill="#C8A055"/>
+  <defs>
+    <linearGradient id="gold" x1="32" y1="18" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0D493"/>
+      <stop offset="0.55" stop-color="#C8A055"/>
+      <stop offset="1" stop-color="#8C6726"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -20,10 +20,46 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_APP_URL ||
+  "https://fantastic-blanchedalmond-wolf-37.hostingersite.com";
+
+export const viewport: Viewport = {
+  themeColor: "#0d0c0a",
+};
+
 export const metadata: Metadata = {
-  title: "COUP — Mesa Digital Oficial",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "COUP Online — Engane a Corte. Sobreviva ao Golpe.",
+    template: "%s | COUP Online",
+  },
   description:
-    "Recriação digital multiplayer fiel às regras oficiais do jogo de cartas Coup, com salas ao vivo, bots de IA e modo espectador configurável.",
+    "Jogue Coup online com amigos ou contra Bots inteligentes. Regras oficiais, blefes, contestações, salas ao vivo e modo espectador configurável.",
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: "COUP Online",
+    title: "COUP Online — Engane a Corte. Sobreviva ao Golpe.",
+    description:
+      "Recriação digital multiplayer fiel às regras oficiais do Coup. Entre em uma sala aberta, convide amigos ou jogue agora contra Bots!",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "COUP Online — Salão da Corte com as 5 cartas oficiais",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "COUP Online — Engane a Corte. Sobreviva ao Golpe.",
+    description:
+      "Jogue Coup online com amigos ou contra Bots inteligentes. Regras oficiais, salas ao vivo e ranking global.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function RootLayout({
