@@ -62,7 +62,7 @@ export function Footer({ onOpenRules }: FooterProps) {
             </a>
           </div>
           <p className="font-mono text-[10px] tracking-wider text-[#6f6555]">
-            Desenvolvido com apoio da IA • Projeto educacional de portfólio
+            Desenvolvido com apoio da IA • Proof of Concept
           </p>
         </div>
       </div>
