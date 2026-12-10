@@ -21,8 +21,7 @@ const mono = JetBrains_Mono({
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_APP_URL ||
-  "https://fantastic-blanchedalmond-wolf-37.hostingersite.com";
+  process.env.NEXT_PUBLIC_APP_URL || "https://coup.ojuara.tech";
 
 export const viewport: Viewport = {
   themeColor: "#0d0c0a",

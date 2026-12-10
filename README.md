@@ -2,7 +2,7 @@
 
 Recriação digital multiplayer do clássico jogo de cartas **Coup**, fiel às regras oficiais, construída com **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Prisma ORM** e **MySQL**.
 
-> **Jogue agora (Demo ao vivo):** [https://fantastic-blanchedalmond-wolf-37.hostingersite.com](https://fantastic-blanchedalmond-wolf-37.hostingersite.com)
+> **Jogue agora (Demo ao vivo):** [https://coup.ojuara.tech](https://coup.ojuara.tech)
 
 ![Coup Online — Salão da Corte](./public/preview-home.jpg)
 
