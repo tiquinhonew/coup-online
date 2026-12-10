@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { RoleCard } from "@/components/game/RoleCard";
 import { AuthModal, type ClientUser } from "@/components/ui/AuthModal";
+import { Footer } from "@/components/ui/Footer";
 import { RulesModal } from "@/components/ui/RulesModal";
 import type { LobbyRoomSummary } from "@/server/roomService";
 
@@ -160,7 +161,7 @@ export function LobbyClient() {
   const activeCount = rooms.filter((r) => r.status === "IN_GAME").length;
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="flex min-h-screen flex-col">
       {/* Top Bar Editorial */}
       <header className="sticky top-0 z-30 border-b border-[#c8a055]/20 bg-[#0d0c0a]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
@@ -216,7 +217,7 @@ export function LobbyClient() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8 sm:px-6">
         {/* Abertura com as 5 Cartas Físicas em Leque */}
         <section className="court-panel overflow-hidden rounded-lg">
           <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-[1.15fr_1fr]">
@@ -603,6 +604,8 @@ export function LobbyClient() {
           </div>
         </div>
       )}
+
+      <Footer onOpenRules={() => setShowRules(true)} />
 
       <AuthModal
         open={showAuth}

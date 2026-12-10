@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Crown, Flame, Swords, Trophy } from "lucide-react";
+import { Footer } from "@/components/ui/Footer";
 
 interface LeaderRow {
   id: string;
@@ -44,7 +45,7 @@ export default function RankingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen pb-16">
+    <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-[#c8a055]/20 bg-[#0d0c0a]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
           <div className="flex items-center gap-3">
@@ -66,7 +67,7 @@ export default function RankingPage() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-5xl gap-6 px-4 pt-8 lg:grid-cols-[1fr_300px]">
+      <main className="mx-auto grid w-full max-w-5xl flex-1 gap-6 px-4 pb-16 pt-8 lg:grid-cols-[1fr_300px]">
         <section className="court-panel rounded-lg p-6">
           <div className="mb-4 flex items-center gap-2.5 border-b border-[#c8a055]/20 pb-3">
             <Trophy className="h-5 w-5 text-[#d4ab5f]" />
@@ -176,6 +177,8 @@ export default function RankingPage() {
           </div>
         </aside>
       </main>
+
+      <Footer />
     </div>
   );
 }

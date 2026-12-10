@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { AuthModal, type ClientUser } from "@/components/ui/AuthModal";
+import { Footer } from "@/components/ui/Footer";
 import { RulesModal } from "@/components/ui/RulesModal";
 import { useRoomSync } from "@/lib/useRoomSync";
 import type { GameActionCommand } from "@/server/roomService";
@@ -192,7 +193,7 @@ export function RoomClient({ code }: RoomClientProps) {
   const isSpectator = room.viewerRole === "SPECTATOR";
 
   return (
-    <div className="min-h-screen pb-14">
+    <div className="flex min-h-screen flex-col">
       {/* Header sóbrio da Mesa */}
       <header className="sticky top-0 z-30 border-b border-[#c8a055]/20 bg-[#0d0c0a]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -277,7 +278,7 @@ export function RoomClient({ code }: RoomClientProps) {
         </div>
       )}
 
-      <main className="mx-auto grid max-w-7xl gap-6 px-4 pt-6 lg:grid-cols-[1fr_310px]">
+      <main className="mx-auto grid w-full max-w-7xl flex-1 gap-6 px-4 pb-14 pt-6 lg:grid-cols-[1fr_310px]">
         <div>
           {room.status === "WAITING" || !game ? (
             <div className="court-panel rounded-lg p-6">
@@ -606,6 +607,8 @@ export function RoomClient({ code }: RoomClientProps) {
           </div>
         </div>
       )}
+
+      <Footer onOpenRules={() => setShowRules(true)} />
 
       <AuthModal
         open={showAuth}
